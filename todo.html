@@ -507,6 +507,7 @@
     });
 
    
+
 shareBtn.addEventListener('click', () => {
   if (!tasks.length) return;
 
@@ -517,7 +518,7 @@ shareBtn.addEventListener('click', () => {
   }
 
   const { jsPDF } = window.jspdf;
-  const pdf = new jsPDF();
+  const pdf = new jsPDF('p', 'mm', 'a4');
 
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
@@ -525,74 +526,307 @@ shareBtn.addEventListener('click', () => {
   const margin = 18;
   const usableWidth = pageWidth - margin * 2;
 
-  let y = 22;
+  // Explore Ahilyanagar Signature Edition palette
+  const charcoal = [37, 36, 33];
+  const gold = [212, 168, 67];
+  const cream = [245, 242, 237];
+  const green = [45, 90, 61];
+  const brown = [139, 69, 19];
+  const stone = [107, 101, 96];
+  const lightBorder = [220, 214, 204];
 
-  pdf.setFont('helvetica', 'bold');
-  pdf.setFontSize(19);
-  pdf.text('Explore Ahilyanagar', margin, y);
+  let y = 0;
 
-  y += 12;
+  // Premium page header
+  function drawHeader(firstPage = false) {
+    pdf.setFillColor(...charcoal);
+    pdf.rect(0, 0, pageWidth, firstPage ? 65 : 35, 'F');
 
-  pdf.setFontSize(16);
-  pdf.text('My Travel Planning List', margin, y);
+    pdf.setTextColor(...gold);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(firstPage ? 15 : 11);
+    pdf.text('EXPLORE AHILYANAGAR', margin, 17);
 
-  y += 10;
+    pdf.setDrawColor(...gold);
+    pdf.setLineWidth(0.5);
+    pdf.line(margin, 22, pageWidth - margin, 22);
 
+    if (firstPage) {
+      pdf.setTextColor(...cream);
+      pdf.setFontSize(25);
+      pdf.text('THE TRAVEL', margin, 39);
+      pdf.text('ITINERARY', margin, 50);
+
+      pdf.setTextColor(...gold);
+      pdf.setFontSize(8);
+      pdf.text(
+        'DISCOVER  |  EXPERIENCE  |  EXPLORE',
+        margin,
+        59
+      );
+
+      y = 78;
+    } else {
+      pdf.setTextColor(...cream);
+      pdf.setFontSize(10);
+      pdf.text('MY PERSONAL JOURNEY', margin, 30);
+
+      y = 47;
+    }
+  }
+
+  // Draw first page
+  drawHeader(true);
+
+  // Date information
+  pdf.setTextColor(...stone);
   pdf.setFont('helvetica', 'normal');
-  pdf.setFontSize(10);
+  pdf.setFontSize(9);
 
   pdf.text(
-    'Created on: ' + new Date().toLocaleDateString('en-IN'),
+    'PREPARED ON  ' + new Date().toLocaleDateString('en-IN'),
     margin,
     y
   );
 
   y += 12;
 
-  pdf.setFontSize(11);
+  // Section heading
+  pdf.setTextColor(...charcoal);
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(13);
 
-  tasks.forEach((task, index) => {
-    const status = task.completed ? '[Completed]' : '[Pending]';
-
-    const taskLines = pdf.splitTextToSize(
-      `${index + 1}. ${status} ${task.text}`,
-      usableWidth
-    );
-
-    const requiredHeight = taskLines.length * 7 + 5;
-
-    if (y + requiredHeight > pageHeight - 18) {
-      pdf.addPage();
-      y = 22;
-    }
-
-    pdf.text(taskLines, margin, y);
-    y += requiredHeight;
-  });
-
-  const completed = tasks.filter(task => task.completed).length;
+  pdf.text('YOUR CURATED EXPERIENCES', margin, y);
 
   y += 5;
 
-  if (y > pageHeight - 18) {
-    pdf.addPage();
-    y = 22;
-  }
+  pdf.setDrawColor(...gold);
+  pdf.setLineWidth(1);
+  pdf.line(margin, y, margin + 28, y);
 
-  pdf.setFont('helvetica', 'bold');
-  pdf.text(
-    `Progress: ${completed} of ${tasks.length} tasks completed`,
-    margin,
-    y
+  y += 12;
+
+  // Travel activities
+  tasks.forEach((task, index) => {
+
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(11);
+
+    const taskLines = pdf.splitTextToSize(
+      task.text,
+      usableWidth - 30
+    );
+
+    const cardHeight = Math.max(
+      25,
+      taskLines.length * 6 + 17
+    );
+
+    // Add a new page when required
+    if (y + cardHeight > pageHeight - 30) {
+      pdf.addPage();
+      drawHeader(false);
+    }
+
+    // Activity card
+    pdf.setFillColor(...cream);
+    pdf.setDrawColor(...lightBorder);
+    pdf.setLineWidth(0.3);
+
+    pdf.roundedRect(
+      margin,
+      y,
+      usableWidth,
+      cardHeight,
+      3,
+      3,
+      'FD'
+    );
+
+    // Number badge
+    pdf.setFillColor(...green);
+
+    pdf.roundedRect(
+      margin + 5,
+      y + 6,
+      12,
+      12,
+      2,
+      2,
+      'F'
+    );
+
+    pdf.setTextColor(255, 255, 255);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(9);
+
+    pdf.text(
+      String(index + 1).padStart(2, '0'),
+      margin + 11,
+      y + 13.5,
+      { align: 'center' }
+    );
+
+    // Task title
+    pdf.setTextColor(...charcoal);
+    pdf.setFont('helvetica', 'bold');
+    pdf.setFontSize(11);
+
+    pdf.text(
+      taskLines,
+      margin + 23,
+      y + 10
+    );
+
+    // Completion status
+    const statusY = y + cardHeight - 6;
+
+    if (task.completed) {
+      pdf.setTextColor(...green);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(7);
+      pdf.text('COMPLETED', margin + 23, statusY);
+    } else {
+      pdf.setTextColor(...brown);
+      pdf.setFont('helvetica', 'bold');
+      pdf.setFontSize(7);
+      pdf.text('PENDING', margin + 23, statusY);
+    }
+
+    y += cardHeight + 5;
+  });
+
+  // Progress summary
+  const completed = tasks.filter(
+    task => task.completed
+  ).length;
+
+  const pending = tasks.length - completed;
+  const percentage = Math.round(
+    (completed / tasks.length) * 100
   );
 
-  // Download the PDF
-  pdf.save('My-Explore-Ahilyanagar-Planning.pdf');
+  const summaryHeight = 43;
 
-  // Show confirmation
-  message.textContent = 'Your planning list PDF is downloading!';
+  if (y + summaryHeight > pageHeight - 30) {
+    pdf.addPage();
+    drawHeader(false);
+  }
 
-  // Open the Thank You page after starting the download
+  y += 3;
+
+  pdf.setFillColor(...charcoal);
+
+  pdf.roundedRect(
+    margin,
+    y,
+    usableWidth,
+    summaryHeight,
+    3,
+    3,
+    'F'
+  );
+
+  pdf.setTextColor(...gold);
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(10);
+
+  pdf.text('JOURNEY OVERVIEW', margin + 7, y + 10);
+
+  pdf.setTextColor(...cream);
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(9);
+
+  pdf.text(
+    `Completed: ${completed}     Pending: ${pending}`,
+    margin + 7,
+    y + 20
+  );
+
+  // Progress bar background
+  const barX = margin + 7;
+  const barY = y + 27;
+  const barWidth = usableWidth - 14;
+
+  pdf.setFillColor(90, 88, 82);
+
+  pdf.roundedRect(
+    barX,
+    barY,
+    barWidth,
+    4,
+    2,
+    2,
+    'F'
+  );
+
+  // Progress bar fill
+  if (percentage > 0) {
+    pdf.setFillColor(...gold);
+
+    pdf.roundedRect(
+      barX,
+      barY,
+      Math.max(1, barWidth * percentage / 100),
+      4,
+      2,
+      2,
+      'F'
+    );
+  }
+
+  pdf.setTextColor(...cream);
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(8);
+
+  pdf.text(
+    `${percentage}% COMPLETE`,
+    pageWidth - margin - 7,
+    y + 39,
+    { align: 'right' }
+  );
+
+  // Branded footer and page numbers
+  const totalPages = pdf.internal.getNumberOfPages();
+
+  for (let page = 1; page <= totalPages; page++) {
+    pdf.setPage(page);
+
+    pdf.setDrawColor(...gold);
+    pdf.setLineWidth(0.4);
+
+    pdf.line(
+      margin,
+      pageHeight - 17,
+      pageWidth - margin,
+      pageHeight - 17
+    );
+
+    pdf.setTextColor(...stone);
+    pdf.setFont('helvetica', 'normal');
+    pdf.setFontSize(7);
+
+    pdf.text(
+      'EXPLORE AHILY­ANAGAR',
+      margin,
+      pageHeight - 10
+    );
+
+    pdf.text(
+      `PAGE ${page} OF ${totalPages}`,
+      pageWidth - margin,
+      pageHeight - 10,
+      { align: 'right' }
+    );
+  }
+
+  // Download PDF
+  pdf.save('Explore-Ahilyanagar-Signature-Itinerary.pdf');
+
+  message.textContent =
+    'Your premium travel itinerary is downloading!';
+
+  // Preserve the existing Thank You redirect
   shareBtn.disabled = true;
 
   setTimeout(() => {
