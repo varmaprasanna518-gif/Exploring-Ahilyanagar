@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Explore Ahilyanagar</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background:
+        linear-gradient(
+          rgba(44, 42, 40, 0.55),
+          rgba(44, 42, 40, 0.85)
+        ),
+        url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80")
+        center/cover fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      color: var(--mist);
+    }
+
+    :root {
+      --basalt: #2C2A28;
+      --laterite: #8B4513;
+      --sahyadri: #2D5A3D;
+      --hurda: #D4A843;
+      --mist: #F5F2ED;
+      --stone: #6B6560;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .back-home {
+      display: inline-block;
+      margin-bottom: 18px;
+      color: var(--mist);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-home:hover {
+      color: var(--hurda);
+    }
+
+    .card {
+      background: var(--mist);
+      color: var(--basalt);
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tabs button {
+      width: 50%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: #e8e2d9;
+      color: var(--basalt);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tabs button.active {
+      background: var(--sahyadri);
+      color: white;
+    }
+
+    h2 {
+      margin-bottom: 5px;
+    }
+
+    #formDescription {
+      margin-top: 8px;
+      margin-bottom: 25px;
+      color: var(--stone);
+      font-size: 13px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #c9c1b7;
+      border-radius: 7px;
+      outline: none;
+      font-size: 14px;
+      background: white;
+    }
+
+    input:focus {
+      border-color: var(--sahyadri);
+    }
+
+    .show {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: normal;
+      margin-top: 18px;
+    }
+
+    #submitBtn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 22px;
+      background: var(--sahyadri);
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #submitBtn:hover {
+      background: var(--basalt);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .error {
+      color: #b3261e;
+      font-size: 12px;
+      min-height: 14px;
+    }
+
+    #status {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <a href="index_upgrade.html" class="back-home">
+      ← Back to Home
+    </a>
+
+    <section class="card">
+
+      <div class="tabs">
+        <button type="button" id="loginTab" class="active">
+          Log In
+        </button>
+
+        <button type="button" id="signupTab">
+          Create Account
+        </button>
+      </div>
+
+      <h2 id="formHeading">Welcome Back</h2>
+
+      <p id="formDescription">
+        Log in to start planning your journey.
+      </p>
+
+      <form id="loginForm" novalidate>
+
+        <div id="nameGroup" class="hidden">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" autocomplete="name">
+        </div>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" autocomplete="email">
+
+        <label for="password">Password</label>
+        <input type="password" id="password"
+          autocomplete="current-password">
+
+        <div id="confirmGroup" class="hidden">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword"
+            autocomplete="new-password">
+        </div>
+
+        <label class="show">
+          <input type="checkbox" id="showPassword">
+          Show password
+        </label>
+
+        <button type="submit" id="submitBtn">
+          Log In
+        </button>
+
+        <p id="status" role="status"></p>
+
+      </form>
+    </section>
+
+  </main>
+
+
+<script>
+  const form = document.getElementById('loginForm');
+
+  const loginTab = document.getElementById('loginTab');
+  const signupTab = document.getElementById('signupTab');
+
+  const nameGroup = document.getElementById('nameGroup');
+  const confirmGroup = document.getElementById('confirmGroup');
+
+  const nameInput = document.getElementById('name');
+  const email = document.getElementById('email');
+  const password = document.getElementById('password');
+  const confirmPassword = document.getElementById('confirmPassword');
+
+  const heading = document.getElementById('formHeading');
+  const description = document.getElementById('formDescription');
+  const submitBtn = document.getElementById('submitBtn');
+  const status = document.getElementById('status');
+
+  let mode = 'login';
+
+  function switchMode(selectedMode) {
+    mode = selectedMode;
+    form.reset();
+    status.textContent = '';
+
+    loginTab.classList.toggle('active', mode === 'login');
+    signupTab.classList.toggle('active', mode === 'signup');
+
+    nameGroup.classList.toggle('hidden', mode === 'login');
+    confirmGroup.classList.toggle('hidden', mode === 'login');
+
+    if (mode === 'signup') {
+      heading.textContent = 'Create Your Account';
+      description.textContent =
+        'Join Explore Ahilyanagar and plan your next adventure.';
+      submitBtn.textContent = 'Create Account';
+      password.autocomplete = 'new-password';
+    } else {
+      heading.textContent = 'Welcome Back';
+      description.textContent =
+        'Log in to start planning your journey.';
+      submitBtn.textContent = 'Log In';
+      password.autocomplete = 'current-password';
+    }
+
+    submitBtn.disabled = false;
+  }
+
+  loginTab.addEventListener('click', () => switchMode('login'));
+  signupTab.addEventListener('click', () => switchMode('signup'));
+
+  document.getElementById('showPassword')
+    .addEventListener('change', event => {
+      const type = event.target.checked ? 'text' : 'password';
+      password.type = type;
+      confirmPassword.type = type;
+    });
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    status.textContent = '';
+
+    const emailValid =
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+
+    if (mode === 'signup' && !nameInput.value.trim()) {
+      status.textContent = 'Please enter your full name.';
+      nameInput.focus();
+      return;
+    }
+
+    if (!emailValid) {
+      status.textContent = 'Please enter a valid email address.';
+      email.focus();
+      return;
+    }
+
+    if (password.value.length < 6) {
+      status.textContent =
+        'Password must contain at least 6 characters.';
+      password.focus();
+      return;
+    }
+
+    if (mode === 'signup' &&
+        password.value !== confirmPassword.value) {
+      status.textContent = 'Passwords do not match.';
+      confirmPassword.focus();
+      return;
+    }
+
+    status.textContent = 'Opening your planning space...';
+    submitBtn.disabled = true;
+
+    const user = encodeURIComponent(email.value.trim());
+
+    setTimeout(() => {
+      window.location.href = `todo.html?user=${user}`;
+    }, 500);
+  });
+</script>
+</body>
+</html>

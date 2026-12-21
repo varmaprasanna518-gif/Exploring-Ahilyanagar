@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Planning | Explore Ahilyanagar</title>
+
+  <!-- jsPDF library for PDF downloads -->
+  <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --basalt: #2C2A28;
+      --laterite: #8B4513;
+      --sahyadri: #2D5A3D;
+      --hurda: #D4A843;
+      --mist: #F5F2ED;
+      --stone: #6B6560;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: var(--basalt);
+
+      background:
+        linear-gradient(
+          rgba(25, 25, 25, 0.55),
+          rgba(25, 25, 25, 0.78)
+        ),
+        url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9O_D-iw2ISrWLEqroA79uEyW3-BVR4KCqZC7zuwP3aw&s=10")
+        center/cover fixed;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(44, 42, 40, 0.75);
+      color: white;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: bold;
+      color: var(--hurda);
+      text-decoration: none;
+    }
+
+    .home-link {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .home-link:hover {
+      color: var(--hurda);
+    }
+
+    .main {
+      width: 92%;
+      max-width: 750px;
+      margin: 65px auto;
+    }
+
+    .heading {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+    }
+
+    .heading h1 {
+      font-size: clamp(32px, 5vw, 45px);
+      margin-bottom: 12px;
+    }
+
+    .heading p {
+      color: #eee;
+      line-height: 1.6;
+    }
+
+    .planning-card {
+      background: var(--mist);
+      padding: 35px;
+      border-radius: 18px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    }
+
+    .planning-card h2 {
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--stone);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    #taskInput {
+      flex: 1;
+      min-width: 0;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    #taskInput:focus {
+      border-color: var(--sahyadri);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    #addBtn {
+      padding: 0 22px;
+      background: var(--sahyadri);
+      color: white;
+    }
+
+    #addBtn:hover {
+      background: var(--basalt);
+    }
+
+    .progress-area {
+      margin-top: 25px;
+      margin-bottom: 18px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      color: var(--stone);
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #ded9d1;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    #progressBar {
+      height: 100%;
+      width: 0%;
+      background: var(--sahyadri);
+      transition: width 0.3s;
+    }
+
+    #taskList {
+      list-style: none;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 5px;
+      border-bottom: 1px solid #ded9d1;
+    }
+
+    .task-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--sahyadri);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-text {
+      flex: 1;
+      font-size: 15px;
+      overflow-wrap: anywhere;
+    }
+
+    .task-item.completed .task-text {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .delete-btn {
+      background: transparent;
+      color: #b3261e;
+      font-size: 19px;
+      padding: 5px 9px;
+    }
+
+    .delete-btn:hover {
+      background: #f5dddd;
+    }
+
+    #emptyMessage {
+      text-align: center;
+      padding: 35px 10px;
+      color: var(--stone);
+      line-height: 1.7;
+    }
+
+    .action-buttons {
+      display: none;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .action-buttons button {
+      flex: 1;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    #clearBtn {
+      background: #e8e2d9;
+      color: var(--basalt);
+    }
+
+    #clearBtn:hover {
+      background: #d7cfc4;
+    }
+
+    #shareBtn {
+      background: var(--laterite);
+      color: white;
+    }
+
+    #shareBtn:hover {
+      background: var(--basalt);
+    }
+
+    #message {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--sahyadri);
+    }
+
+    footer {
+      text-align: center;
+      color: #eee;
+      padding: 25px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 550px) {
+      .planning-card {
+        padding: 23px 18px;
+      }
+
+      .input-area {
+        flex-direction: column;
+      }
+
+      #addBtn {
+        padding: 13px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      header {
+        padding: 18px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="index_upgrade.html" class="brand">
+      Explore Ahilyanagar
+    </a>
+
+    <a href="index_upgrade.html" class="home-link">
+      ← Back to Home
+    </a>
+  </header>
+
+  <main class="main">
+
+    <div class="heading">
+      <h1>My Planning</h1>
+      <p>
+        Every great journey begins with a plan.<br>
+        Organise your travel ideas and make your adventure memorable.
+      </p>
+    </div>
+
+    <section class="planning-card">
+
+      <h2>My Travel To-Do List</h2>
+
+      <p class="subtitle">
+        Add the places you want to visit and things you want to do.
+      </p>
+
+      <div class="input-area">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="e.g. Visit Bhandardara..."
+          maxlength="150"
+        >
+
+        <button id="addBtn" type="button">
+          + Add Task
+        </button>
+      </div>
+
+      <div class="progress-area">
+        <div class="progress-info">
+          <span>My Progress</span>
+          <span id="progressText">0 of 0 completed</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressBar"></div>
+        </div>
+      </div>
+
+      <ul id="taskList"></ul>
+
+      <div id="emptyMessage">
+        <p><strong>Your planning list is empty!</strong></p>
+        <p>Start adding tasks to organise your next adventure.</p>
+      </div>
+
+      <div class="action-buttons" id="actionButtons">
+        <button id="clearBtn" type="button">
+          Clear List
+        </button>
+
+        <button id="shareBtn" type="button">
+          Share List ↓
+        </button>
+      </div>
+
+      <p id="message" role="status"></p>
+
+    </section>
+  </main>
+
+  <footer>
+    Explore Ahilyanagar | Discover History. Experience Culture. Explore Beyond.
+  </footer>
+
+  <script>
+    const taskInput = document.getElementById('taskInput');
+    const addBtn = document.getElementById('addBtn');
+    const taskList = document.getElementById('taskList');
+
+    const emptyMessage = document.getElementById('emptyMessage');
+    const actionButtons = document.getElementById('actionButtons');
+
+    const clearBtn = document.getElementById('clearBtn');
+    const shareBtn = document.getElementById('shareBtn');
+
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+
+    const message = document.getElementById('message');
+
+    // Keep lists separate by email on this browser.
+    const userEmail = new URLSearchParams(window.location.search)
+      .get('user') || 'guest';
+
+    const storageKey = 'exploreAhilyanagarTasks_' + userEmail;
+
+    let tasks = [];
+
+    try {
+      tasks = JSON.parse(localStorage.getItem(storageKey)) || [];
+      if (!Array.isArray(tasks)) tasks = [];
+    } catch (error) {
+      tasks = [];
+    }
+
+    function saveTasks() {
+      localStorage.setItem(storageKey, JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+      taskList.innerHTML = '';
+
+      const completedCount = tasks.filter(task => task.completed).length;
+      const totalCount = tasks.length;
+
+      progressText.textContent =
+        `${completedCount} of ${totalCount} completed`;
+
+      const progress = totalCount
+        ? (completedCount / totalCount) * 100
+        : 0;
+
+      progressBar.style.width = progress + '%';
+
+      emptyMessage.style.display = totalCount ? 'none' : 'block';
+      actionButtons.style.display = totalCount ? 'flex' : 'none';
+
+      tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.className = 'task-item';
+
+        if (task.completed) {
+          li.classList.add('completed');
+        }
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = task.completed;
+        checkbox.setAttribute('aria-label', 'Mark task complete');
+
+        checkbox.addEventListener('change', () => {
+          task.completed = checkbox.checked;
+          saveTasks();
+          renderTasks();
+        });
+
+        const span = document.createElement('span');
+        span.className = 'task-text';
+        span.textContent = task.text;
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-btn';
+        deleteBtn.type = 'button';
+        deleteBtn.textContent = '×';
+        deleteBtn.setAttribute('aria-label', 'Delete task');
+
+        deleteBtn.addEventListener('click', () => {
+          tasks = tasks.filter(item => item.id !== task.id);
+          saveTasks();
+          renderTasks();
+        });
+
+        li.append(checkbox, span, deleteBtn);
+        taskList.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const text = taskInput.value.trim();
+
+      if (!text) {
+        message.textContent = 'Please enter a task first.';
+        taskInput.focus();
+        return;
+      }
+
+      tasks.push({
+        id: Date.now() + Math.random(),
+        text: text,
+        completed: false
+      });
+
+      saveTasks();
+      renderTasks();
+
+      taskInput.value = '';
+      message.textContent = 'Task added successfully!';
+      taskInput.focus();
+    }
+
+    addBtn.addEventListener('click', addTask);
+
+    taskInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        addTask();
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (!tasks.length) return;
+
+      const confirmed = confirm(
+        'Are you sure you want to clear your entire planning list?'
+      );
+
+      if (confirmed) {
+        tasks = [];
+        saveTasks();
+        renderTasks();
+        message.textContent = 'Your planning list has been cleared.';
+      }
+    });
+
+   
+shareBtn.addEventListener('click', () => {
+  if (!tasks.length) return;
+
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    message.textContent =
+      'PDF service could not load. Please check your internet connection.';
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+
+  const margin = 18;
+  const usableWidth = pageWidth - margin * 2;
+
+  let y = 22;
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.setFontSize(19);
+  pdf.text('Explore Ahilyanagar', margin, y);
+
+  y += 12;
+
+  pdf.setFontSize(16);
+  pdf.text('My Travel Planning List', margin, y);
+
+  y += 10;
+
+  pdf.setFont('helvetica', 'normal');
+  pdf.setFontSize(10);
+
+  pdf.text(
+    'Created on: ' + new Date().toLocaleDateString('en-IN'),
+    margin,
+    y
+  );
+
+  y += 12;
+
+  pdf.setFontSize(11);
+
+  tasks.forEach((task, index) => {
+    const status = task.completed ? '[Completed]' : '[Pending]';
+
+    const taskLines = pdf.splitTextToSize(
+      `${index + 1}. ${status} ${task.text}`,
+      usableWidth
+    );
+
+    const requiredHeight = taskLines.length * 7 + 5;
+
+    if (y + requiredHeight > pageHeight - 18) {
+      pdf.addPage();
+      y = 22;
+    }
+
+    pdf.text(taskLines, margin, y);
+    y += requiredHeight;
+  });
+
+  const completed = tasks.filter(task => task.completed).length;
+
+  y += 5;
+
+  if (y > pageHeight - 18) {
+    pdf.addPage();
+    y = 22;
+  }
+
+  pdf.setFont('helvetica', 'bold');
+  pdf.text(
+    `Progress: ${completed} of ${tasks.length} tasks completed`,
+    margin,
+    y
+  );
+
+  // Download the PDF
+  pdf.save('My-Explore-Ahilyanagar-Planning.pdf');
+
+  // Show confirmation
+  message.textContent = 'Your planning list PDF is downloading!';
+
+  // Open the Thank You page after starting the download
+  shareBtn.disabled = true;
+
+  setTimeout(() => {
+    window.location.href = 'thankyou.html';
+  }, 1500);
+
+});
+
+
+    renderTasks();
+  </script>
+
+</body>
+</html>
