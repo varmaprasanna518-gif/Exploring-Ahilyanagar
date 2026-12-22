@@ -63,14 +63,12 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Visible, consistent focus state for keyboard users */
   :focus-visible {
     outline: 3px solid var(--hurda);
     outline-offset: 3px;
     border-radius: 6px;
   }
 
-  /* Skip link */
   .skip-link {
     position: absolute; left: 50%; transform: translate(-50%, -120%);
     top: 0; z-index: 100;
@@ -93,7 +91,6 @@
     opacity: .12;
   }
 
-  /* Scroll reveal (subtle, GPU-friendly) */
   .reveal {
     opacity: 0;
     transform: translateY(24px);
@@ -113,7 +110,6 @@
   .img-zoom { transition: transform .8s cubic-bezier(.22,.61,.36,1); }
   .card-hover:hover .img-zoom { transform: scale(1.06); }
 
-  /* Image overlay on hover */
   .img-wrap { position: relative; overflow: hidden; }
   .img-wrap::after {
     content: '';
@@ -125,7 +121,6 @@
   }
   .card-hover:hover .img-wrap::after { opacity: 1; }
 
-  /* Navbar */
   .nav-transparent { background: transparent; }
   .nav-solid {
     background: rgba(245,242,237,0.96);
@@ -168,14 +163,12 @@
   details[open] .chev { transform: rotate(180deg); }
   .chev { transition: transform .25s ease; }
 
-  /* Mobile drawer slide */
   .drawer-enter { animation: drawerIn .25s ease both; }
   @keyframes drawerIn {
     from { opacity: 0; transform: translateY(-8px); }
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  /* Buttons */
   .btn {
     display: inline-flex; align-items: center; gap: .5rem;
     font-weight: 600; border-radius: 9999px;
@@ -206,11 +199,9 @@
       <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
     </ul>
 
-    
-<a href="login.html" class="hidden md:inline-flex btn bg-laterite text-mist text-sm px-4 py-2 hover:bg-basalt hover:shadow-lg">
-  Plan Your Trip
-</a>
-
+    <a href="login.html" class="hidden md:inline-flex btn bg-laterite text-mist text-sm px-4 py-2 hover:bg-basalt hover:shadow-lg">
+      Plan Your Trip
+    </a>
 
     <button id="menuBtn" class="md:hidden nav-link p-2 -mr-2 rounded-lg" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -219,7 +210,6 @@
     </button>
   </nav>
 
-  <!-- Mobile drawer -->
   <div id="mobileDrawer" class="md:hidden hidden bg-mist border-t border-basalt/10 shadow-lg" aria-label="Mobile navigation">
     <ul class="px-6 py-4 space-y-1 text-basalt font-medium">
       <li><a href="#destinations" class="block py-2.5 px-2 rounded-lg hover:bg-basalt/5 transition-colors">Destinations</a></li>
@@ -229,7 +219,8 @@
       <li><a href="#food" class="block py-2.5 px-2 rounded-lg hover:bg-basalt/5 transition-colors">Food</a></li>
       <li><a href="#gallery" class="block py-2.5 px-2 rounded-lg hover:bg-basalt/5 transition-colors">Gallery</a></li>
       <li class="pt-2">
-<a href="login.html" class="btn bg-laterite text-mist px-4 py-2.5 text-sm w-full justify-center hover:bg-basalt">Plan Your Trip</a>      </li>
+        <a href="login.html" class="btn bg-laterite text-mist px-4 py-2.5 text-sm w-full justify-center hover:bg-basalt">Plan Your Trip</a>
+      </li>
     </ul>
   </div>
 </header>
@@ -239,7 +230,7 @@
 <!-- ============ HERO ============ -->
 <section id="home" class="relative min-h-[100svh] flex items-end overflow-hidden" aria-label="Hero">
   <img
-    src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2000&q=80"
+    src="https://media.istockphoto.com/id/506921458/photo/western-ghats-mountains.jpg?s=612x612&w=0&k=20&c=Kalt0aRM5vG83bFKN4IlYJFt6ZiQSbkynOKwO0trnVw="
     alt="Sahyadri mountains at sunrise near Kalsubai Peak"
     class="absolute inset-0 w-full h-full object-cover"
     fetchpriority="high" />
@@ -272,7 +263,6 @@
       </a>
     </div>
 
-    <!-- Stats bar -->
     <dl class="reveal mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-10 border-t border-mist/20 pt-8">
       <div>
         <dt class="text-xs sm:text-sm text-mist/70 order-2 mt-1">Sahyadri's Highest Peak</dt>
@@ -304,7 +294,7 @@
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
     <a href="#destinations" class="reveal card-hover block rounded-2xl overflow-hidden bg-white shadow-sm border border-transparent">
       <div class="img-wrap h-44">
-        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80" alt="Historic fort architecture" class="img-zoom w-full h-full object-cover" loading="lazy" />
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2BJAcsojzuPf3WCSujOV6DciCkkVfQDmGP7Y5ddvAZg&s=10" alt="Ahilyanagar Fort walls" class="img-zoom w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
       </div>
       <div class="p-5">
         <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-laterite/10 text-laterite mb-2">Heritage</span>
@@ -315,7 +305,7 @@
 
     <a href="#experiences" class="reveal card-hover block rounded-2xl overflow-hidden bg-white shadow-sm border border-transparent">
       <div class="img-wrap h-44">
-        <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80" alt="Mountain trekking trail" class="img-zoom w-full h-full object-cover" loading="lazy" />
+        <img src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/85991a4f26bd606f5436f5dba2604d52b6d7734e7699a998bd399103cad05654.jpg" alt="Kalsubai Peak trekking trail" class="img-zoom w-full h-full object-cover" loading="lazy" />
       </div>
       <div class="p-5">
         <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-sahyadri/10 text-sahyadri mb-2">Adventure</span>
@@ -326,7 +316,7 @@
 
     <a href="#food" class="reveal card-hover block rounded-2xl overflow-hidden bg-white shadow-sm border border-transparent">
       <div class="img-wrap h-44">
-        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Local food spread" class="img-zoom w-full h-full object-cover" loading="lazy" />
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvZQolTJdWuNoud4Cabf5eV3oE5gd_jxSTdeTiRgP_VF0zNrtIYkxKohhs&s=10" alt="Hurda winter festival food spread" class="img-zoom w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
       </div>
       <div class="p-5">
         <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-hurda/20 text-laterite mb-2">Food</span>
@@ -337,7 +327,7 @@
 
     <a href="#destinations" class="reveal card-hover block rounded-2xl overflow-hidden bg-white shadow-sm border border-transparent">
       <div class="img-wrap h-44">
-        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80" alt="Temple architecture" class="img-zoom w-full h-full object-cover" loading="lazy" />
+        <img src="https://cdn.mobilemandirapp.com/temples/gallery/shree-navshya-ganpati-mandir-1.webp" alt="Navshya Ganpati Mandir temple architecture" class="img-zoom w-full h-full object-cover" loading="lazy" />
       </div>
       <div class="p-5">
         <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-basalt/10 text-basalt mb-2">Spiritual</span>
@@ -383,7 +373,7 @@
       <!-- Experience 1 -->
       <article class="reveal card-hover rounded-2xl overflow-hidden bg-white/5 border border-mist/10">
         <div class="img-wrap h-52">
-          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Farm field at golden hour" class="img-zoom w-full h-full object-cover" loading="lazy" />
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvZQolTJdWuNoud4Cabf5eV3oE5gd_jxSTdeTiRgP_VF0zNrtIYkxKohhs&s=10" alt="Hurda roasting over coals at a farm field" class="img-zoom w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
         </div>
         <div class="p-6">
           <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-hurda/20 text-hurda mb-3">Dec – Feb</span>
@@ -433,7 +423,7 @@
       <!-- Experience 3 -->
       <article class="reveal card-hover rounded-2xl overflow-hidden bg-white/5 border border-mist/10">
         <div class="img-wrap h-52">
-          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="Mountain peak above the clouds" class="img-zoom w-full h-full object-cover" loading="lazy" />
+          <img src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/85991a4f26bd606f5436f5dba2604d52b6d7734e7699a998bd399103cad05654.jpg" alt="Kalsubai Peak above the clouds" class="img-zoom w-full h-full object-cover" loading="lazy" />
         </div>
         <div class="p-6">
           <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-sahyadri/40 text-mist mb-3">Year-round</span>
@@ -605,7 +595,7 @@
   <div class="grid md:grid-cols-2 gap-6">
     <div class="reveal card-hover rounded-2xl overflow-hidden bg-white shadow-sm border border-transparent">
       <div class="img-wrap h-64">
-        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=1000&q=80" alt="Rustic flatbread and accompaniments" class="img-zoom w-full h-full object-cover" loading="lazy" />
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvZQolTJdWuNoud4Cabf5eV3oE5gd_jxSTdeTiRgP_VF0zNrtIYkxKohhs&s=10" alt="Hurda roasting with bhakri and accompaniments" class="img-zoom w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
       </div>
       <div class="p-6">
         <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-hurda/20 text-laterite mb-3">Winter · Dec–Feb</span>
@@ -636,28 +626,28 @@
 
   <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
     <div class="reveal card-hover rounded-xl overflow-hidden aspect-square">
-      <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=600&q=80" alt="Fort walls" class="img-zoom w-full h-full object-cover" loading="lazy" />
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2BJAcsojzuPf3WCSujOV6DciCkkVfQDmGP7Y5ddvAZg&s=10" alt="Ahilyanagar Fort walls" class="img-zoom w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
     </div>
     <div class="reveal card-hover rounded-xl overflow-hidden aspect-square">
-      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80" alt="Mountain peak" class="img-zoom w-full h-full object-cover" loading="lazy" />
+      <img src="https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/85991a4f26bd606f5436f5dba2604d52b6d7734e7699a998bd399103cad05654.jpg" alt="Kalsubai Peak" class="img-zoom w-full h-full object-cover" loading="lazy" />
     </div>
     <div class="reveal card-hover rounded-xl overflow-hidden aspect-square">
-      <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=80" alt="Temple detail" class="img-zoom w-full h-full object-cover" loading="lazy" />
+      <img src="https://cdn.mobilemandirapp.com/temples/gallery/shree-navshya-ganpati-mandir-1.webp" alt="Navshya Ganpati Mandir" class="img-zoom w-full h-full object-cover" loading="lazy" />
     </div>
     <div class="reveal card-hover rounded-xl overflow-hidden aspect-square">
-      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" alt="Farm field" class="img-zoom w-full h-full object-cover" loading="lazy" />
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvZQolTJdWuNoud4Cabf5eV3oE5gd_jxSTdeTiRgP_VF0zNrtIYkxKohhs&s=10" alt="Hurda winter festival" class="img-zoom w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
     </div>
     <div class="reveal card-hover rounded-xl overflow-hidden aspect-square">
-      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=600&q=80" alt="Mountain sunrise" class="img-zoom w-full h-full object-cover" loading="lazy" />
+      <img src="https://media.istockphoto.com/id/506921458/photo/western-ghats-mountains.jpg?s=612x612&w=0&k=20&c=Kalt0aRM5vG83bFKN4IlYJFt6ZiQSbkynOKwO0trnVw=" alt="Sahyadri mountains" class="img-zoom w-full h-full object-cover" loading="lazy" />
     </div>
     <div class="reveal card-hover rounded-xl overflow-hidden aspect-square">
-      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Local food" class="img-zoom w-full h-full object-cover" loading="lazy" />
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDkhQMEJkdeL9KZ12faWM2riwJRUk1vjyXMygwaxhYIw&s=10" alt="Chand Bibi Mahal" class="img-zoom w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
     </div>
     <div class="reveal card-hover rounded-xl overflow-hidden aspect-square">
-      <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=600&q=80" alt="Trekking trail" class="img-zoom w-full h-full object-cover" loading="lazy" />
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Bara_Imam_Kotla.jpg/1280px-Bara_Imam_Kotla.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Kotla of Twelve Imams" class="img-zoom w-full h-full object-cover" loading="lazy" />
     </div>
     <div class="reveal card-hover rounded-xl overflow-hidden aspect-square">
-      <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80" alt="Mutton curry" class="img-zoom w-full h-full object-cover" loading="lazy" />
+      <img src="https://hblimg.mmtcdn.com/content/hubble/img/Dest_img/mmt/activities/m_Bhandardara_destination_image_2025jan_3_l_768_1147.jpg" alt="Bhandardara lake" class="img-zoom w-full h-full object-cover" loading="lazy" />
     </div>
   </div>
 </section>
@@ -710,7 +700,6 @@
 (function () {
   'use strict';
 
-  // ---- Destination data (unchanged content) ----
   const destinations = [
     {
       name: "Ahilyanagar Fort",
@@ -720,7 +709,7 @@
       desc: "Basalt walls, a hilltop citadel, and a freedom-struggle past — Nehru wrote The Discovery of India here.",
       distance: "46 km from Sangamner",
       season: "Oct–Mar",
-      img: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80"
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2BJAcsojzuPf3WCSujOV6DciCkkVfQDmGP7Y5ddvAZg&s=10"
     },
     {
       name: "Chand Bibi Mahal",
@@ -730,7 +719,7 @@
       desc: "Salabat Khan II's octagonal tomb — 91.44m terrace, three-story verandah, 21.4m height.",
       distance: "46 km from Sangamner",
       season: "Oct–Mar",
-      img: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80"
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDkhQMEJkdeL9KZ12faWM2riwJRUk1vjyXMygwaxhYIw&s=10"
     },
     {
       name: "Kotla of Twelve Imams",
@@ -740,7 +729,7 @@
       desc: "A 91×91m walled enclosure from 1536 — a textbook Nizam Shahi architectural complex.",
       distance: "46 km from Sangamner",
       season: "Oct–Mar",
-      img: "https://images.unsplash.com/photo-1524230572899-a752b3835840?auto=format&fit=crop&w=800&q=80"
+      img: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Bara_Imam_Kotla.jpg/1280px-Bara_Imam_Kotla.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail"
     },
     {
       name: "Kalsubai Peak",
@@ -750,7 +739,7 @@
       desc: "Maharashtra's highest peak at 1,646m. Four iron ladders, a summit temple, and a Navaratri fair.",
       distance: "70 km from Sangamner",
       season: "Oct–Mar",
-      img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
+      img: "https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/85991a4f26bd606f5436f5dba2604d52b6d7734e7699a998bd399103cad05654.jpg"
     },
     {
       name: "Bhandardara",
@@ -760,7 +749,7 @@
       desc: "Wilson Dam, Arthur Lake, and Randha Falls — a monsoon escape with lakeside homestays.",
       distance: "60 km from Sangamner",
       season: "Jul–Feb",
-      img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80"
+      img: "https://hblimg.mmtcdn.com/content/hubble/img/Dest_img/mmt/activities/m_Bhandardara_destination_image_2025jan_3_l_768_1147.jpg"
     },
     {
       name: "Harishchandragad",
@@ -770,7 +759,7 @@
       desc: "1,422m fort with multiple trek routes — Khireshwar, Pachnai, and the extreme Nalichi Vaat.",
       distance: "85 km from Sangamner",
       season: "Oct–Feb",
-      img: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80"
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3Wa4biKoleNFsKPw0kb8bkHP3Qf2qeasnYoL3SZiJwg&s=10"
     },
     {
       name: "Navshya Ganpati Mandir",
@@ -780,7 +769,7 @@
       desc: "Peshwa-era temple founded in 1774 by Raghoba Peshwa and Anandibai, near the Pravara River.",
       distance: "2 km from Sangamner",
       season: "Year-round",
-      img: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80"
+      img: "https://cdn.mobilemandirapp.com/temples/gallery/shree-navshya-ganpati-mandir-1.webp"
     },
     {
       name: "Tahakari Jagdamba Temple",
@@ -790,7 +779,7 @@
       desc: "8th-century Hemadpanthi temple with an octagonal plan and a Shivaji Maharaj association.",
       distance: "55 km from Sangamner",
       season: "Year-round",
-      img: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80"
+      img: "https://api.hireacamp.com/api/external/image?name=discovery%2Fimages%2Fplaces%2Fancient-keleshwar-temple%2Fai-season-1794682373020446283.jpg&size=1024&v=2"
     },
     {
       name: "Hurda Winter Festival",
@@ -800,7 +789,7 @@
       desc: "Roasted tender sorghum, bajra bhakri, and pithla — a farm-to-plate tradition in Nevasa taluka.",
       distance: "35 km from Sangamner",
       season: "Dec–Feb",
-      img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80"
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvZQolTJdWuNoud4Cabf5eV3oE5gd_jxSTdeTiRgP_VF0zNrtIYkxKohhs&s=10"
     },
     {
       name: "Rashin Mutton Market",
@@ -817,14 +806,13 @@
   const grid = document.getElementById('destinationGrid');
   if (!grid) return;
 
-  // ---- Render destination cards ----
   function renderDestinations(filter) {
     const list = filter === 'all' ? destinations : destinations.filter(d => d.category === filter);
 
     grid.innerHTML = list.map(d => `
       <article class="reveal card-hover rounded-2xl overflow-hidden bg-white shadow-sm border border-transparent">
         <div class="img-wrap h-48">
-          <img src="${d.img}" alt="${d.name} — ${d.tag} attraction in Ahilyanagar district" class="img-zoom w-full h-full object-cover" loading="lazy" />
+          <img src="${d.img}" alt="${d.name} — ${d.tag} attraction in Ahilyanagar district" class="img-zoom w-full h-full object-cover" loading="lazy" referrerpolicy="no-referrer" />
         </div>
         <div class="p-5">
           <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full ${d.tagClass} mb-3">${d.tag}</span>
@@ -841,7 +829,6 @@
     observeReveals();
   }
 
-  // ---- Filter buttons ----
   const filterButtons = document.querySelectorAll('.filter-btn');
   filterButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -855,7 +842,6 @@
     });
   });
 
-  // ---- Navbar scroll state ----
   const navbar = document.getElementById('navbar');
   function updateNav() {
     if (window.scrollY > 40) {
@@ -869,7 +855,6 @@
   window.addEventListener('scroll', updateNav, { passive: true });
   updateNav();
 
-  // ---- Active section highlighting ----
   const navLinks = document.querySelectorAll('.nav-link[data-section]');
   const sectionIds = Array.from(navLinks).map(l => l.dataset.section);
   const sections = sectionIds
@@ -891,7 +876,6 @@
 
   if ('IntersectionObserver' in window && sections.length) {
     const sectionObserver = new IntersectionObserver((entries) => {
-      // Prefer the entry closest to the top that is intersecting
       const visible = entries.filter(e => e.isIntersecting);
       if (visible.length) {
         visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -904,7 +888,6 @@
     sections.forEach(sec => sectionObserver.observe(sec));
   }
 
-  // ---- Mobile menu ----
   const menuBtn = document.getElementById('menuBtn');
   const drawer = document.getElementById('mobileDrawer');
 
@@ -928,7 +911,6 @@
     a.addEventListener('click', closeDrawer);
   });
 
-  // Close on Escape + trap basic focus in drawer
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
       closeDrawer();
@@ -936,7 +918,6 @@
     }
   });
 
-  // Close on outside click
   document.addEventListener('click', (e) => {
     if (
       !drawer.classList.contains('hidden') &&
@@ -947,7 +928,6 @@
     }
   });
 
-  // Reset drawer state on resize to desktop
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
@@ -956,7 +936,6 @@
     }, 150);
   });
 
-  // ---- Scroll reveal ----
   let revealObserver = null;
   function observeReveals() {
     if (!('IntersectionObserver' in window)) {
@@ -976,11 +955,9 @@
     document.querySelectorAll('.reveal:not(.in)').forEach(el => revealObserver.observe(el));
   }
 
-  // ---- Year ----
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // ---- Init ----
   renderDestinations('all');
   observeReveals();
 
